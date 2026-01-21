@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge Academy - Learn from Expert Instructors</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card {
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+
+        .testimonial {
+            display: none;
+        }
+
+        .testimonial.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            max-height: 500px;
+        }
+
+        .star {
+            color: #fbbf24;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #667eea;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-section {
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 500px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
+                        <span class="text-white text-2xl font-bold">S</span>
+                    </div>
+                    <span class="text-2xl font-bold gradient-text">SkillBridge Academy</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#courses" class="nav-link text-gray-700 font-medium">Courses</a>
+                    <a href="#how-it-works" class="nav-link text-gray-700 font-medium">How It Works</a>
+                    <a href="#testimonials" class="nav-link text-gray-700 font-medium">Reviews</a>
+                    <a href="#contact" class="nav-link text-gray-700 font-medium">Contact</a>
+                    <button class="gradient-bg text-white px-6 py-3 rounded-lg btn font-semibold">
+                        Sign Up Free
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu md:hidden">
+                <div class="px-4 pt-2 pb-4 space-y-3">
+                    <a href="#courses" class="block text-gray-700 font-medium py-2">Courses</a>
+                    <a href="#how-it-works" class="block text-gray-700 font-medium py-2">How It Works</a>
+                    <a href="#testimonials" class="block text-gray-700 font-medium py-2">Reviews</a>
+                    <a href="#contact" class="block text-gray-700 font-medium py-2">Contact</a>
+                    <button class="w-full gradient-bg text-white px-6 py-3 rounded-lg font-semibold">
+                        Sign Up Free
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center text-white">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                    Learn Anything, Anytime<br>
+                    <span class="text-yellow-300">From Expert Instructors</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-10 text-purple-100 max-w-3xl mx-auto">
+                    Join thousands of students learning new skills from industry professionals. Get certified and advance your career today!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-white text-purple-600 px-8 py-4 rounded-lg text-lg font-bold btn">
+                        Browse Courses
+                    </button>
+                    <button class="bg-purple-800 bg-opacity-50 text-white px-8 py-4 rounded-lg text-lg font-bold btn border-2 border-white">
+                        Watch Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Stat 1 -->
+                <div class="text-center stat-card p-6 rounded-xl">
+                    <div class="text-5xl mb-3">👨‍🎓</div>
+                    <div class="text-4xl font-bold gradient-text mb-2">45,000+</div>
+                    <div class="text-gray-600 font-medium">Active Students</div>
+                </div>
+                <!-- Stat 2 -->
+                <div class="text-center stat-card p-6 rounded-xl">
+                    <div class="text-5xl mb-3">👩‍🏫</div>
+                    <div class="text-4xl font-bold gradient-text mb-2">250+</div>
+                    <div class="text-gray-600 font-medium">Expert Teachers</div>
+                </div>
+                <!-- Stat 3 -->
+                <div class="text-center stat-card p-6 rounded-xl">
+                    <div class="text-5xl mb-3">📚</div>
+                    <div class="text-4xl font-bold gradient-text mb-2">600+</div>
+                    <div class="text-gray-600 font-medium">Online Courses</div>
+                </div>
+                <!-- Stat 4 -->
+                <div class="text-center stat-card p-6 rounded-xl">
+                    <div class="text-5xl mb-3">⭐</div>
+                    <div class="text-4xl font-bold gradient-text mb-2">95%</div>
+                    <div class="text-gray-600 font-medium">Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses Section -->
+    <section id="courses" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Our Best Courses
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Hand-picked courses from top instructors to help you achieve your goals
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Course 1 -->
+                <div class="card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&h=300&fit=crop" 
+                         alt="Web Development Course" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-semibold mb-2">DEVELOPMENT</div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Complete Web Development Bootcamp</h3>
+                        <p class="text-gray-600 mb-4">Master HTML, CSS, JavaScript, React and build amazing websites from scratch</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" 
+                                 alt="Instructor" 
+                                 class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <div class="font-semibold text-gray-900">John Martinez</div>
+                                <div class="text-sm text-gray-500">Senior Developer</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <span class="star">★★★★★</span>
+                                <span class="ml-2 text-gray-600 font-semibold">4.9</span>
+                                <span class="ml-1 text-gray-500 text-sm">(2,840)</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                ⏱️ 12 weeks
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div class="text-3xl font-bold gradient-text">$149</div>
+                            <button class="gradient-bg text-white px-6 py-3 rounded-lg font-semibold btn">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=300&fit=crop" 
+                         alt="Data Science Course" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-semibold mb-2">DATA SCIENCE</div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Data Science & Machine Learning</h3>
+                        <p class="text-gray-600 mb-4">Learn Python, data analysis, AI and become a data scientist</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop" 
+                                 alt="Instructor" 
+                                 class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <div class="font-semibold text-gray-900">Dr. Sarah Chen</div>
+                                <div class="text-sm text-gray-500">AI Researcher</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <span class="star">★★★★★</span>
+                                <span class="ml-2 text-gray-600 font-semibold">4.8</span>
+                                <span class="ml-1 text-gray-500 text-sm">(1,920)</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                ⏱️ 10 weeks
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div class="text-3xl font-bold gradient-text">$179</div>
+                            <button class="gradient-bg text-white px-6 py-3 rounded-lg font-semibold btn">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop" 
+                         alt="Digital Marketing Course" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-semibold mb-2">MARKETING</div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Digital Marketing Mastery</h3>
+                        <p class="text-gray-600 mb-4">Master SEO, social media, ads and grow any business online</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" 
+                                 alt="Instructor" 
+                                 class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <div class="font-semibold text-gray-900">Emma Rodriguez</div>
+                                <div class="text-sm text-gray-500">Marketing Expert</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <span class="star">★★★★★</span>
+                                <span class="ml-2 text-gray-600 font-semibold">4.9</span>
+                                <span class="ml-1 text-gray-500 text-sm">(3,150)</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                ⏱️ 8 weeks
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div class="text-3xl font-bold gradient-text">$129</div>
+                            <button class="gradient-bg text-white px-6 py-3 rounded-lg font-semibold btn">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=300&fit=crop" 
+                         alt="Graphic Design Course" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-semibold mb-2">DESIGN</div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Graphic Design Fundamentals</h3>
+                        <p class="text-gray-600 mb-4">Learn Photoshop, Illustrator and create stunning visuals</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop" 
+                                 alt="Instructor" 
+                                 class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <div class="font-semibold text-gray-900">Michael Kim</div>
+                                <div class="text-sm text-gray-500">Creative Director</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <span class="star">★★★★★</span>
+                                <span class="ml-2 text-gray-600 font-semibold">4.7</span>
+                                <span class="ml-1 text-gray-500 text-sm">(2,240)</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                ⏱️ 10 weeks
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div class="text-3xl font-bold gradient-text">$139</div>
+                            <button class="gradient-bg text-white px-6 py-3 rounded-lg font-semibold btn">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=500&h=300&fit=crop" 
+                         alt="UX Design Course" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-semibold mb-2">UX/UI DESIGN</div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">UX/UI Design Complete Guide</h3>
+                        <p class="text-gray-600 mb-4">Design beautiful apps and websites that users love</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" 
+                                 alt="Instructor" 
+                                 class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <div class="font-semibold text-gray-900">Lisa Anderson</div>
+                                <div class="text-sm text-gray-500">UX Lead Designer</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <span class="star">★★★★★</span>
+                                <span class="ml-2 text-gray-600 font-semibold">4.8</span>
+                                <span class="ml-1 text-gray-500 text-sm">(1,680)</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                ⏱️ 9 weeks
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div class="text-3xl font-bold gradient-text">$159</div>
+                            <button class="gradient-bg text-white px-6 py-3 rounded-lg font-semibold btn">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 6 -->
+                <div class="card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500&h=300&fit=crop" 
+                         alt="Business Course" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-semibold mb-2">BUSINESS</div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Business & Entrepreneurship</h3>
+                        <p class="text-gray-600 mb-4">Start and grow your own successful business from scratch</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" 
+                                 alt="Instructor" 
+                                 class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <div class="font-semibold text-gray-900">David Thompson</div>
+                                <div class="text-sm text-gray-500">Serial Entrepreneur</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <span class="star">★★★★★</span>
+                                <span class="ml-2 text-gray-600 font-semibold">4.9</span>
+                                <span class="ml-1 text-gray-500 text-sm">(2,560)</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                ⏱️ 8 weeks
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div class="text-3xl font-bold gradient-text">$119</div>
+                            <button class="gradient-bg text-white px-6 py-3 rounded-lg font-semibold btn">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    How It Works
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Getting started is easy! Follow these 3 simple steps
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto gradient-bg rounded-full flex items-center justify-center text-white text-3xl font-bold mb-6">
+                        1
+                    </div>
+                    <div class="text-5xl mb-4">🔍</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Choose Your Course</h3>
+                    <p class="text-gray-600 text-lg">
+                        Browse through our wide selection of courses and pick one that matches your goals and interests
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto gradient-bg rounded-full flex items-center justify-center text-white text-3xl font-bold mb-6">
+                        2
+                    </div>
+                    <div class="text-5xl mb-4">📖</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Start Learning</h3>
+                    <p class="text-gray-600 text-lg">
+                        Watch video lessons, complete assignments, and interact with your instructor and classmates
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto gradient-bg rounded-full flex items-center justify-center text-white text-3xl font-bold mb-6">
+                        3
+                    </div>
+                    <div class="text-5xl mb-4">🏆</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Get Certified</h3>
+                    <p class="text-gray-600 text-lg">
+                        Complete the course, pass the final exam, and receive your certificate to boost your career
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    What Our Students Say
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Real success stories from real people
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 relative">
+                <!-- Testimonial 1 -->
+                <div class="testimonial active" data-testimonial="1">
+                    <div class="flex flex-col items-center text-center">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop" 
+                             alt="Student" 
+                             class="w-24 h-24 rounded-full mb-6 border-4 border-purple-200">
+                        <div class="text-yellow-400 text-3xl mb-4">★★★★★</div>
+                        <p class="text-xl md:text-2xl text-gray-700 mb-6 italic leading-relaxed">
+                            "SkillBridge Academy completely changed my life! I went from knowing nothing about coding to landing a job at Google. The instructors are amazing and really care about your success!"
+                        </p>
+                        <h4 class="text-2xl font-bold text-gray-900">Priya Sharma</h4>
+                        <p class="text-purple-600 font-semibold">Software Engineer at Google</p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial" data-testimonial="2">
+                    <div class="flex flex-col items-center text-center">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop" 
+                             alt="Student" 
+                             class="w-24 h-24 rounded-full mb-6 border-4 border-purple-200">
+                        <div class="text-yellow-400 text-3xl mb-4">★★★★★</div>
+                        <p class="text-xl md:text-2xl text-gray-700 mb-6 italic leading-relaxed">
+                            "Best investment I've ever made! The courses are easy to follow and the projects helped me build a real portfolio. Highly recommend to anyone wanting to learn new skills!"
+                        </p>
+                        <h4 class="text-2xl font-bold text-gray-900">James Wilson</h4>
+                        <p class="text-purple-600 font-semibold">Data Analyst at Microsoft</p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial" data-testimonial="3">
+                    <div class="flex flex-col items-center text-center">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop" 
+                             alt="Student" 
+                             class="w-24 h-24 rounded-full mb-6 border-4 border-purple-200">
+                        <div class="text-yellow-400 text-3xl mb-4">★★★★★</div>
+                        <p class="text-xl md:text-2xl text-gray-700 mb-6 italic leading-relaxed">
+                            "I was skeptical at first, but this platform exceeded all my expectations. The quality of teaching is incredible and the community support is outstanding. Worth every penny!"
+                        </p>
+                        <h4 class="text-2xl font-bold text-gray-900">Aisha Patel</h4>
+                        <p class="text-purple-600 font-semibold">UX Designer at Airbnb</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Dots -->
+                <div class="flex justify-center gap-3 mt-8">
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-purple-600" data-slide="1"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300" data-slide="2"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300" data-slide="3"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-20 gradient-bg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                Ready to Start Your Learning Journey?
+            </h2>
+            <p class="text-xl md:text-2xl mb-10 text-purple-100">
+                Join 45,000+ students already learning with us. Sign up today and get your first course at 50% off!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-purple-600 px-10 py-4 rounded-lg text-lg font-bold btn">
+                    Get Started Free
+                </button>
+                <button class="bg-purple-800 bg-opacity-50 text-white px-10 py-4 rounded-lg text-lg font-bold btn border-2 border-white">
+                    View All Courses
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
+                            <span class="text-white text-2xl font-bold">S</span>
+                        </div>
+                        <span class="text-xl font-bold">SkillBridge Academy</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Learn new skills from the best instructors in the world. Transform your career today!
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#courses" class="text-gray-400 hover:text-white transition">Browse Courses</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Become Instructor</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Support</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Get In Touch</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>📧 support@skillbridge.com</li>
+                        <li>📞 +1 (555) 123-4567</li>
+                        <li>📍 123 Learning Street, Education City, EC 12345</li>
+                    </ul>
+                    <div class="flex gap-4 mt-6">
+                        <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700 transition">
+                            <span class="text-xl">f</span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700 transition">
+                            <span class="text-xl">t</span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700 transition">
+                            <span class="text-xl">in</span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700 transition">
+                            <span class="text-xl">ig</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 SkillBridge Academy. All rights reserved. Made with ❤️ for learners worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // Testimonials slider
+        let currentTestimonial = 1;
+        const testimonials = document.querySelectorAll('.testimonial');
+        const dots = document.querySelectorAll('.testimonial-dot');
+
+        function showTestimonial(num) {
+            testimonials.forEach(t => t.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('bg-purple-600'));
+            dots.forEach(d => d.classList.add('bg-gray-300'));
+            
+            const targetTestimonial = document.querySelector(`[data-testimonial="${num}"]`);
+            const targetDot = document.querySelector(`[data-slide="${num}"]`);
+            
+            if (targetTestimonial && targetDot) {
+                targetTestimonial.classList.add('active');
+                targetDot.classList.remove('bg-gray-300');
+                targetDot.classList.add('bg-purple-600');
+            }
+        }
+
+        // Dot click handlers
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const slideNum = parseInt(dot.getAttribute('data-slide'));
+                currentTestimonial = slideNum;
+                showTestimonial(slideNum);
+            });
+        });
+
+        // Auto-rotate testimonials every 5 seconds
+        setInterval(() => {
+            currentTestimonial = currentTestimonial >= 3 ? 1 : currentTestimonial + 1;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation for cards
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
